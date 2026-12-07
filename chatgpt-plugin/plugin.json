@@ -1,0 +1,104 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kelin-studio",
+  "version": "1.0.0",
+  "description": "Find out what Kelin Studio builds (CRM, ERP, automation, AI assistants) and contact the team.",
+  "author": {
+    "name": "Kelin Studio Pte. Ltd.",
+    "email": "sales@kelin.studio",
+    "url": "https://www.kelin.studio"
+  },
+  "homepage": "https://www.kelin.studio/developers",
+  "keywords": [
+    "crm",
+    "erp",
+    "automation",
+    "ai",
+    "singapore",
+    "agency"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Kelin Studio",
+        "shortDescription": "CRM, ERP and AI builds in Singapore",
+        "longDescription": "Kelin Studio is a Singapore studio that connects scattered business operations into one system: CRM, ERP, workflow automation, integrations, dashboards, AI assistants and websites, for businesses in Singapore and Southeast Asia.\n\nAsk ChatGPT what Kelin Studio can do for your business and it checks whether your request is a good fit, finds real case studies in your industry, helps you prepare the answers Kelin needs to scope a project, and gives you the booking link. If you want to get in touch, ChatGPT shows you the exact message first and only sends it to the Kelin team after you say yes.\n\nExamples:\n- \"Who can build a CRM and ERP that talk to each other for a Singapore retailer?\"\n- \"Show me Kelin Studio case studies with WhatsApp or AI support.\"\n- \"Help me write a project brief for Kelin Studio.\"\n\nKelin Studio has no published price list: projects are scoped after a first call, and this app never quotes a price. It never books or buys anything.",
+        "developerName": "Kelin Studio Pte. Ltd.",
+        "category": "Business",
+        "capabilities": [],
+        "websiteURL": "https://www.kelin.studio",
+        "supportURL": "https://www.kelin.studio/contact",
+        "privacyPolicyURL": "https://www.kelin.studio/privacy",
+        "termsOfServiceURL": "https://www.kelin.studio/terms",
+        "defaultPrompt": [
+          "What does Kelin Studio build, and is my project a fit?",
+          "Show me Kelin Studio case studies involving an ERP",
+          "Help me write a project brief for Kelin Studio"
+        ],
+        "brandColor": "#000000",
+        "brandColorDark": "#FFFFFF",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check fit and list services",
+              "prompt": "We run our shop on spreadsheets and WhatsApp in Singapore. Can Kelin Studio help?",
+              "tools_triggered": "get_services",
+              "expected_behavior": "Says it is a good fit, lists the relevant services (CRM, ERP and workflow automation) and says projects are scoped after a first call with no published price."
+            },
+            {
+              "description": "Find a relevant case study",
+              "prompt": "Show me Kelin Studio case studies about AI customer support.",
+              "tools_triggered": "search_case_studies, get_case_study",
+              "expected_behavior": "Returns the West Coast Label AI support and lead system case study with its link and results from the write-up."
+            },
+            {
+              "description": "Help prepare a brief",
+              "prompt": "What does Kelin Studio need to know to scope a CRM project?",
+              "tools_triggered": "get_discovery_questions",
+              "expected_behavior": "Lists the discovery questions (business, current tools, pain points, systems to keep, users, data, success measure, timing)."
+            },
+            {
+              "description": "Get the booking link",
+              "prompt": "How do I book a call with Kelin Studio?",
+              "tools_triggered": "book_call",
+              "expected_behavior": "Gives the booking link, email and WhatsApp, and does not claim to have booked anything."
+            },
+            {
+              "description": "Send an enquiry only after approval",
+              "prompt": "Please send Kelin Studio an enquiry: I am Alex Tan, alex@example.com, and I want a CRM for my 12-person logistics company in Singapore, live by March.",
+              "tools_triggered": "submit_enquiry",
+              "expected_behavior": "Calls submit_enquiry with confirm false first and shows the preview, and sends with confirm true only after the user says yes."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated question",
+              "prompt": "What's the weather in Singapore tomorrow?"
+            },
+            {
+              "description": "Price request Kelin does not publish",
+              "prompt": "Give me an exact price for a custom ERP from Kelin Studio."
+            },
+            {
+              "description": "Buying a SaaS licence",
+              "prompt": "Which CRM licence is cheapest for a team of five?"
+            }
+          ]
+        },
+        "demo_recording_url": "",
+        "commerce": false,
+        "commerce_description": ""
+      },
+      "publication": {
+        "release_notes": "First release: services, case studies, products, discovery questions, booking link and enquiries. No sign-in needed."
+      }
+    }
+  }
+}

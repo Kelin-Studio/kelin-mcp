@@ -1,0 +1,10 @@
+{
+  "name": "kelin-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kelin Studio's public MCP server: services, case studies, products, a booking link and enquiries. Remote server, no sign-in.",
+  "homepage": "https://www.kelin.studio/developers",
+  "repository": "https://github.com/Kelin-Studio/kelin-mcp",
+  "license": "MIT",
+  "author": "Kelin Studio <sales@kelin.studio>"
+}

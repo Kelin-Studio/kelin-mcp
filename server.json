@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "studio.kelin/mcp",
+  "title": "Kelin Studio",
+  "description": "Kelin Studio, Singapore: CRM, ERP, automation and AI builds. Services, case studies, enquiries.",
+  "repository": { "url": "https://github.com/Kelin-Studio/kelin-mcp", "source": "github" },
+  "version": "1.0.0",
+  "websiteUrl": "https://www.kelin.studio/developers",
+  "remotes": [
+    { "type": "streamable-http", "url": "https://www.kelin.studio/mcp" }
+  ]
+}

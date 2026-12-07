@@ -1,0 +1,11 @@
+{
+  "name": "kelin-studio",
+  "version": "1.0.0",
+  "description": "Kelin Studio, Singapore: CRM, ERP, automation and AI builds. Services, case studies, products, a booking link and enquiries. No sign-in.",
+  "mcpServers": {
+    "kelin-studio": {
+      "httpUrl": "https://www.kelin.studio/mcp"
+    }
+  },
+  "contextFileName": "skills/kelin-studio/SKILL.md"
+}

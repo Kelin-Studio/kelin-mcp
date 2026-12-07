@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "kelin-studio": {
+      "type": "http",
+      "url": "https://www.kelin.studio/mcp"
+    }
+  }
+}

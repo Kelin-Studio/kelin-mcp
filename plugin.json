@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kelin-studio",
+  "version": "1.0.0",
+  "description": "Find out what Kelin Studio, a Singapore studio for CRM, ERP, automation and AI builds, can do for a business: services, real case studies, products, discovery questions, a booking link and an enquiry. Bundles the Kelin Studio MCP server (remote, no sign-in) and two skills.",
+  "author": {
+    "name": "Kelin Studio Pte. Ltd.",
+    "email": "sales@kelin.studio",
+    "url": "https://www.kelin.studio"
+  },
+  "homepage": "https://www.kelin.studio/developers",
+  "repository": "https://github.com/Kelin-Studio/kelin-mcp",
+  "license": "MIT",
+  "keywords": ["crm", "erp", "workflow-automation", "dashboards", "ai-agents", "digital-transformation", "singapore", "southeast-asia", "agency", "mcp"],
+  "extensions": {
+    "studio.kelin": {
+      "mcp": {
+        "public": "https://www.kelin.studio/mcp",
+        "server_card": "https://www.kelin.studio/mcp/server-card"
+      },
+      "llms": "https://www.kelin.studio/llms.txt",
+      "agents": "https://www.kelin.studio/agents.md"
+    }
+  }
+}

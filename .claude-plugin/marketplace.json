@@ -1,0 +1,23 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "kelin-studio",
+  "description": "Kelin Studio, a Singapore studio for CRM, ERP, automation and AI builds, as a plugin for Claude Code.",
+  "owner": {
+    "name": "Kelin Studio Pte. Ltd.",
+    "email": "sales@kelin.studio"
+  },
+  "plugins": [
+    {
+      "name": "kelin-studio",
+      "source": "./",
+      "description": "Services, real case studies, products, discovery questions, a booking link and enquiries from Kelin Studio, Singapore. Remote MCP server, no sign-in, plus two skills.",
+      "version": "1.0.0",
+      "author": { "name": "Kelin Studio Pte. Ltd.", "email": "sales@kelin.studio" },
+      "homepage": "https://www.kelin.studio/developers",
+      "repository": "https://github.com/Kelin-Studio/kelin-mcp",
+      "license": "MIT",
+      "category": "business",
+      "keywords": ["crm", "erp", "automation", "ai", "singapore", "agency", "mcp"]
+    }
+  ]
+}
