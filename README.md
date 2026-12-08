@@ -177,7 +177,8 @@ Maintained by Kelin Studio Pte. Ltd. The files in this repository are licensed u
   <b>Kelin Studio</b> &nbsp;&middot;&nbsp;
   <a href="https://github.com/Kelin-Studio/makanbox-mcp">Makan Box</a> &nbsp;&middot;&nbsp;
   <a href="https://github.com/Kelin-Studio/nus-mcp">NUS Maps</a> &nbsp;&middot;&nbsp;
-  <a href="https://github.com/Kelin-Studio/redtik-mcp">RedTik</a>
+  <a href="https://github.com/Kelin-Studio/redtik-mcp">RedTik</a> &nbsp;&middot;&nbsp;
+  <a href="https://github.com/Kelin-Studio/viza-mcp">VIZA</a>
 </p>
 
 <p align="center">
