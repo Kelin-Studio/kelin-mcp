@@ -121,10 +121,10 @@ Kelin Studio also builds and runs its own products. `list_products` returns each
 | Product | What it is | MCP server |
 | --- | --- | --- |
 | [GrooveSheet](https://www.groovesheet.net/) | Sheet music, MIDI and stems for any song | [groovesheet-mcp](https://github.com/groovesheet/groovesheet-mcp) |
-| [ChatFairy](https://chatfairy.chat/) | AI chatbots for WhatsApp and Telegram | coming soon |
+| [ChatFairy](https://chatfairy.chat/) | AI chatbots for WhatsApp and Telegram | [chatfairy-mcp](https://github.com/Kelin-Studio/chatfairy-mcp) |
 | [RedTik](https://redtik.io/) | Ticketing marketplace for live events in Asia | coming soon |
-| [Makan Box](https://www.makanbox.com/) | Custom printed food packaging | coming soon |
-| [Volumet](https://www.volumet.net/) | 3D laser scanning in Singapore | coming soon |
+| [Makan Box](https://www.makanbox.com/) | Custom printed food packaging | [makanbox-mcp](https://github.com/Kelin-Studio/makanbox-mcp) |
+| [Volumet](https://www.volumet.net/) | 3D laser scanning in Singapore | [volumet-mcp](https://github.com/Kelin-Studio/volumet-mcp) |
 | [Onehub](https://onehub.world/) | One operations platform for service providers | at onehub.world |
 
 ## Privacy and access
