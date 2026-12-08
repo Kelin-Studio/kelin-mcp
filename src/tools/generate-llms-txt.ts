@@ -78,7 +78,7 @@ export async function buildLlmsTxt(address: string, maxPages: number): Promise<{
       .filter((href) => href && !href.startsWith("#") && !/^(mailto|tel|javascript):/i.test(href))
       .map((href) => new URL(href, home.url).toString());
   }
-  const unique = [...new Set(urls.map((u) => u.split("#")[0] as string))]
+  const unique = [...new Set([home.url, ...urls].map((u) => u.split("#")[0] as string))]
     .filter((u) => new URL(u).origin === origin && !/\.(png|jpe?g|webp|svg|pdf|xml|zip)$/i.test(u))
     .slice(0, maxPages);
 

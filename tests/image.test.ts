@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import sharp from "sharp";
 import { compressImage } from "../src/tools/compress-image.js";
 
@@ -37,5 +37,6 @@ test("keep leaves the format as it was", async () => {
   const dir = mkdtempSync(join(tmpdir(), "kmcp-img-"));
   const input = await makeImage(dir);
   const result = await compressImage(input, { format: "keep", quality: 80, outDir: join(dir, "out") });
-  assert.ok(result.output.endsWith("out/big.png"));
+  assert.equal(basename(result.output), "big.png");
+  assert.equal(basename(dirname(result.output)), "out");
 });
