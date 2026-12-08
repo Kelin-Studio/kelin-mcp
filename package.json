@@ -1,10 +1,52 @@
 {
   "name": "kelin-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Kelin Studio's public MCP server: services, case studies, products, a booking link and enquiries. Remote server, no sign-in.",
   "homepage": "https://www.kelin.studio/developers",
   "repository": "https://github.com/Kelin-Studio/kelin-mcp",
   "license": "MIT",
-  "author": "Kelin Studio <sales@kelin.studio>"
+  "author": "Kelin Studio <sales@kelin.studio>",
+  "type": "module",
+  "bin": {
+    "kelin-mcp": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc",
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/cli.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "node-html-parser": "^7.0.0",
+    "sharp": "^0.34.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "kelin-studio",
+    "seo",
+    "llms-txt",
+    "json-ld",
+    "wcag",
+    "image-compression"
+  ]
 }
