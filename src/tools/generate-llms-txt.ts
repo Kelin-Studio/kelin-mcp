@@ -83,13 +83,13 @@ export async function buildLlmsTxt(address: string, maxPages: number): Promise<{
     .slice(0, maxPages);
 
   const entries = (
-    await mapLimit(unique, 6, async (url) => {
+    await mapLimit<string, LlmsEntry | undefined>(unique, 6, async (url) => {
       try {
         const res = await fetchText(url, 10000);
         if (res.status !== 200) return undefined;
         const facts = readPage(res.body);
         const title = (facts.title || facts.h1[0] || url).replace(/\s+/g, " ");
-        return { url, title, description: facts.description || undefined } satisfies LlmsEntry;
+        return { url, title, description: facts.description || undefined };
       } catch {
         return undefined;
       }
