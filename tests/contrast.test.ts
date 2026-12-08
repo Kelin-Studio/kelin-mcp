@@ -27,7 +27,7 @@ test("suggestion reaches the target and stays close to the original", () => {
   const fixed = suggestForeground(parseColor("#777777"), bg, 4.5);
   assert.ok(fixed);
   assert.ok(contrastRatio(fixed, bg) >= 4.5);
-  assert.ok(fixed.r > 0x50);
+  assert.equal(toHex(fixed), "#767676");
 });
 
 test("no suggestion when the background cannot reach the target", () => {

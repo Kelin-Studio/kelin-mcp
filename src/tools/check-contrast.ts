@@ -104,10 +104,21 @@ export function suggestForeground(foreground: Rgb, background: Rgb, target: numb
       if (contrastRatio(mixed, background) >= target) high = mid;
       else low = mid;
     }
-    candidates.push(mix(foreground, end, high));
+    // Colours are whole numbers, so nudge toward the end colour until the rounded colour really passes.
+    let t = high;
+    let result = roundRgb(mix(foreground, end, t));
+    while (contrastRatio(result, background) < target && t < 1) {
+      t = Math.min(1, t + 0.002);
+      result = roundRgb(mix(foreground, end, t));
+    }
+    candidates.push(result);
   }
   candidates.sort((x, y) => distance(x, foreground) - distance(y, foreground));
   return candidates[0];
+}
+
+function roundRgb({ r, g, b }: Rgb): Rgb {
+  return { r: Math.round(r), g: Math.round(g), b: Math.round(b) };
 }
 
 function mix(a: Rgb, b: Rgb, t: number): Rgb {
