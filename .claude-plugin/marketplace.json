@@ -11,7 +11,7 @@
       "name": "kelin-studio",
       "source": "./",
       "description": "Services, real case studies, products, discovery questions, a booking link and enquiries from Kelin Studio, Singapore. Remote MCP server, no sign-in, plus two skills.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": { "name": "Kelin Studio Pte. Ltd.", "email": "sales@kelin.studio" },
       "homepage": "https://www.kelin.studio/developers",
       "repository": "https://github.com/Kelin-Studio/kelin-mcp",

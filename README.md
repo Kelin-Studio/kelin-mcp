@@ -14,6 +14,7 @@ No account, no API key, nothing to install or run.
 [![Gemini CLI](https://img.shields.io/badge/Gemini%20CLI-extension-4285F4?logo=googlegemini&logoColor=white)](#gemini-cli)
 
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-studio.kelin%2Fmcp-2f6feb)](https://registry.modelcontextprotocol.io/v0/servers?search=studio.kelin/mcp)
+[![Glama](https://glama.ai/mcp/connectors/studio.kelin/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/studio.kelin/mcp)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/Kelin-Studio/kelin-mcp)](https://github.com/Kelin-Studio/kelin-mcp/releases)
 [![Stars](https://img.shields.io/github/stars/Kelin-Studio/kelin-mcp?style=flat)](https://github.com/Kelin-Studio/kelin-mcp/stargazers)
@@ -71,7 +72,35 @@ This adds `kelin-studio` (when and how to use the server) and `project-brief-wri
 - "What would Kelin ask me before scoping a workflow automation project?"
 - "Book a call with Kelin Studio."
 
-## Tools
+## Free tools (run locally, no account)
+
+The same repository holds eight small tools that run on your machine. They never call Kelin Studio, and they need no account or key. Use them from any MCP client, or from a shell.
+
+```json
+{ "mcpServers": { "kelin-free-tools": { "command": "npx", "args": ["-y", "github:Kelin-Studio/kelin-mcp"] } } }
+```
+
+| Tool | What it does |
+| --- | --- |
+| `audit_website` | Checks a page for what search engines and AI assistants read first: title, description, headings, alt text, Open Graph, JSON-LD, robots.txt, sitemap and llms.txt |
+| `generate_llms_txt` | Builds an [llms.txt](https://llmstxt.org) from a live site's sitemap |
+| `generate_agents_md` | Writes an [AGENTS.md](https://agents.md) for a repository, reading package.json if you point it at a folder |
+| `generate_json_ld` | Builds schema.org JSON-LD for 11 common types |
+| `validate_json_ld` | Checks JSON-LD for the properties Google needs for rich results |
+| `check_contrast` | WCAG 2.2 contrast ratio, with the nearest text colour that passes |
+| `compress_image` | Resizes and recompresses images to WebP, AVIF, JPEG or PNG and reports the saving |
+| `write_project_brief` | Turns a rough idea into a one page project brief and lists the questions still open |
+
+From a shell, with Node 20 or newer:
+
+```sh
+npx -y github:Kelin-Studio/kelin-mcp list
+npx -y github:Kelin-Studio/kelin-mcp run check_contrast '{"foreground":"#777","background":"#fff"}'
+```
+
+Each tool is one small file in `src/tools/` with tests in `tests/`, written from the public specifications (WCAG 2.2, llmstxt.org, schema.org, agents.md). [AGENTS.md](AGENTS.md) explains how to run, test and rebuild them. Sharp does the image work and is the only heavy dependency. Source projects and licences are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The `kelin-free-tools` skill tells an assistant which tool to reach for.
+
+## Tools (remote server)
 
 | Tool | Writes | What it does |
 | --- | --- | --- |
@@ -102,9 +131,15 @@ Kelin Studio also builds and runs its own products. `list_products` returns each
 
 The read tools return public information from kelin.studio and store nothing about you. `submit_enquiry` sends the name, email and message you approved to the Kelin Studio team, goes through the same bot protection as the website contact form and is rate limited. The server asks for no sign-in and holds no account data. See the [privacy policy](https://www.kelin.studio/privacy).
 
+## Listings
+
+- [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=studio.kelin/mcp): `studio.kelin/mcp`
+- [Glama](https://glama.ai/mcp/connectors/studio.kelin/mcp): scored and tested through the MCP Inspector
+- [Developers page](https://www.kelin.studio/developers)
+
 ## Versions and development
 
-`main` holds development source. The `release` branch and [GitHub Releases](https://github.com/Kelin-Studio/kelin-mcp/releases) hold tagged packages, which is what the Claude Code and Gemini CLI commands above install. The server itself is part of the Kelin Studio website and is deployed with it, so this repository holds the client configuration, skills and plugin manifests. Bump `version` in `plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.cursor-plugin/plugin.json`, `gemini-extension.json`, `server.json` and `package.json` together. See [AGENTS.md](AGENTS.md).
+`main` holds development source. The `release` branch and [GitHub Releases](https://github.com/Kelin-Studio/kelin-mcp/releases) hold tagged packages, which is what the Claude Code and Gemini CLI commands above install. The remote server is part of the Kelin Studio website and is deployed with it. This repository holds the client configuration, skills, plugin manifests and the free local tools (`src/`, `tests/`). Run the tests before opening a pull request. Bump `version` in `plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.cursor-plugin/plugin.json`, `gemini-extension.json`, `server.json` and `package.json` together. See [AGENTS.md](AGENTS.md).
 
 ## Support and links
 
